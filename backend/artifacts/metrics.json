@@ -1,0 +1,221 @@
+{
+  "dataset": {
+    "total_utterances": 2550,
+    "intent_count": 86,
+    "average_utterances_per_intent": 29.65
+  },
+  "scenario_primary": {
+    "name": "held-out paraphrase (2 kalimat per intent)",
+    "benchmark": {
+      "TF-IDF + Random Forest": {
+        "accuracy": 0.9825581395348837,
+        "macro_f1": 0.9782945736434108,
+        "weighted_f1": 0.9782945736434108,
+        "cv_macro_f1_mean": 0.9406788716919035,
+        "cv_macro_f1_std": 0.011877016139025772,
+        "train_size": 2378,
+        "test_size": 172
+      },
+      "TF-IDF + Logistic Regression": {
+        "accuracy": 0.9941860465116279,
+        "macro_f1": 0.9937984496124032,
+        "weighted_f1": 0.9937984496124032,
+        "cv_macro_f1_mean": 0.9568247915754938,
+        "cv_macro_f1_std": 0.011446016759653562,
+        "train_size": 2378,
+        "test_size": 172
+      },
+      "TF-IDF + Linear SVM": {
+        "accuracy": 0.9941860465116279,
+        "macro_f1": 0.9937984496124032,
+        "weighted_f1": 0.9937984496124032,
+        "cv_macro_f1_mean": 0.956451759075238,
+        "cv_macro_f1_std": 0.0106652619588542,
+        "train_size": 2378,
+        "test_size": 172
+      },
+      "TF-IDF + Complement NB": {
+        "accuracy": 0.9418604651162791,
+        "macro_f1": 0.9352713178294573,
+        "weighted_f1": 0.9352713178294573,
+        "cv_macro_f1_mean": 0.8678038028043427,
+        "cv_macro_f1_std": 0.00673337174948441,
+        "train_size": 2378,
+        "test_size": 172
+      }
+    }
+  },
+  "scenario_secondary": {
+    "name": "split acak berstrata (75/25)",
+    "benchmark": {
+      "TF-IDF + Random Forest": {
+        "accuracy": 0.9420062695924765,
+        "macro_f1": 0.9378373293493172,
+        "weighted_f1": 0.9413554765352663,
+        "cv_macro_f1_mean": 0.9340566668473645,
+        "cv_macro_f1_std": 0.008895371129394085,
+        "train_size": 1912,
+        "test_size": 638
+      },
+      "TF-IDF + Logistic Regression": {
+        "accuracy": 0.9608150470219435,
+        "macro_f1": 0.9590751305957584,
+        "weighted_f1": 0.9607956048467708,
+        "cv_macro_f1_mean": 0.9570018095599491,
+        "cv_macro_f1_std": 0.009750371280384754,
+        "train_size": 1912,
+        "test_size": 638
+      },
+      "TF-IDF + Linear SVM": {
+        "accuracy": 0.9592476489028213,
+        "macro_f1": 0.9576394078158064,
+        "weighted_f1": 0.9594163408036095,
+        "cv_macro_f1_mean": 0.9569290141383163,
+        "cv_macro_f1_std": 0.009961908076959514,
+        "train_size": 1912,
+        "test_size": 638
+      },
+      "TF-IDF + Complement NB": {
+        "accuracy": 0.8934169278996865,
+        "macro_f1": 0.8817136046328216,
+        "weighted_f1": 0.8873392631412808,
+        "cv_macro_f1_mean": 0.8575581528214908,
+        "cv_macro_f1_std": 0.021153316351829304,
+        "train_size": 1912,
+        "test_size": 638
+      }
+    }
+  },
+  "scenario_tertiary": {
+    "name": "held-out kalimat panjang (2 kalimat >= 10 kata per intent)",
+    "benchmark": {
+      "TF-IDF + Random Forest": {
+        "accuracy": 0.9244186046511628,
+        "macro_f1": 0.9155038759689923,
+        "weighted_f1": 0.9155038759689923,
+        "cv_macro_f1_mean": 0.9445386484860169,
+        "cv_macro_f1_std": 0.0034958676892826624,
+        "train_size": 2378,
+        "test_size": 172
+      },
+      "TF-IDF + Logistic Regression": {
+        "accuracy": 0.9651162790697675,
+        "macro_f1": 0.9616279069767443,
+        "weighted_f1": 0.9616279069767443,
+        "cv_macro_f1_mean": 0.9652395758456309,
+        "cv_macro_f1_std": 0.004966422225638561,
+        "train_size": 2378,
+        "test_size": 172
+      },
+      "TF-IDF + Linear SVM": {
+        "accuracy": 0.9593023255813954,
+        "macro_f1": 0.9562015503875969,
+        "weighted_f1": 0.9562015503875969,
+        "cv_macro_f1_mean": 0.9630007229672433,
+        "cv_macro_f1_std": 0.005345584999568034,
+        "train_size": 2378,
+        "test_size": 172
+      },
+      "TF-IDF + Complement NB": {
+        "accuracy": 0.9186046511627907,
+        "macro_f1": 0.9050387596899224,
+        "weighted_f1": 0.9050387596899224,
+        "cv_macro_f1_mean": 0.8769193084217564,
+        "cv_macro_f1_std": 0.0069060321005189815,
+        "train_size": 2378,
+        "test_size": 172
+      }
+    },
+    "train_size": 2378,
+    "test_size": 172,
+    "panjang_uji_min_kata": 10,
+    "panjang_uji_rata_kata": 12.2
+  },
+  "classification_report_primary": "                                                 precision    recall  f1-score   support\n\n                               alur_pendaftaran       1.00      1.00      1.00         2\n                                        banding       1.00      1.00      1.00         2\n                                  bantuan_hukum       1.00      1.00      1.00         2\n              berkas_perkara_setelah_diputus_45       1.00      1.00      1.00         2\n                                  biaya_perkara       1.00      1.00      1.00         2\n                            dokumen_persyaratan       0.00      0.00      0.00         2\n                                         ecourt       1.00      1.00      1.00         2\n                     gugatan_cerai_non_islam_29       1.00      1.00      1.00         2\n                              gugatan_sederhana       1.00      1.00      1.00         2\n                                       hak_asuh       1.00      1.00      1.00         2\n                  izin_besuk_perkara_melalui_44       1.00      1.00      1.00         2\n                 izin_keluar_tahanan_melalui_51       1.00      1.00      1.00         2\n          izin_persetujuan_penyitaan_perkara_42       1.00      1.00      1.00         2\n                    izin_pinjam_pakai_barang_52       1.00      1.00      1.00         2\n                    kearsipan_berkas_perkara_64       0.50      1.00      0.67         2\n         keberatan_perkara_gugatan_sederhana_12       1.00      1.00      1.00         2\n                                    kuasa_hukum       1.00      1.00      1.00         2\n                    legalisasi_surat_akta_di_61       1.00      1.00      1.00         2\n                                        mediasi       1.00      1.00      1.00         2\n                                         nafkah       1.00      1.00      1.00         2\n                     panggilan_sidang_pada_e_28       1.00      1.00      1.00         2\n        pembantaran_penahanan_perkara_pidana_48       1.00      1.00      1.00         2\n                   pembuatan_laporan_perkara_65       1.00      1.00      1.00         2\n           peminjamam_dan_pengembalian_arsip_66       1.00      1.00      1.00         2\n           pemohonan_salinan_putusan_perkara_46       1.00      1.00      1.00         2\n           penanganan_pengaduan_melalui_meja_55       1.00      1.00      1.00         2\n     penanganan_pengaduan_pendelegasian_dari_57       1.00      1.00      1.00         2\n                     penanganan_surat_keluar_63       1.00      1.00      1.00         2\n        penangguhan_penahanan_perkara_pidana_49       1.00      1.00      1.00         2\n         pencabutan_permohonan_kasasi_perdata_8       1.00      1.00      1.00         2\n     pencabutan_permohonan_peninjauan_kembali_9       1.00      1.00      1.00         2\n              pencabutan_upaya_hukum_banding_32       1.00      1.00      1.00         2\n               pencabutan_upaya_hukum_kasasi_34       1.00      1.00      1.00         2\n   pendaftaran_pendaftaran_putusan_arbitrase_21       1.00      1.00      1.00         2\n       pendaftaran_perkara_gugatan_sederhana_16       1.00      1.00      1.00         2\n       pendaftaran_perkara_perdata_permohonan_0       1.00      1.00      1.00         2\n                pendaftaran_surat_izin_kuasa_54       1.00      1.00      1.00         2\n              pendaftaran_surat_kuasa_khusus_53       1.00      1.00      1.00         2\n         pengalihan_penahanan_perkara_pidana_50       1.00      1.00      1.00         2\n       pengelolaan_surat_keluar_kepaniteraan_25       1.00      1.00      1.00         2\n        pengelolaan_surat_masuk_kepaniteraan_24       1.00      1.00      1.00         2\n            pengembalian_sisa_panjar_perkara_17       1.00      1.00      1.00         2\n            peninjauan_kembali_dengan_alasan_19       1.00      1.00      1.00         2\n           penyelesaian_perkara_pidana_biasa_30       1.00      1.00      1.00         2\n        penyelesaian_perkara_sengketa_partai_10       1.00      1.00      1.00         2\n                                     perceraian       0.67      1.00      0.80         2\n        perkara_pencabutan_permohonan_banding_7       1.00      1.00      1.00         2\n             perkara_perdata_gugatan_bantahan_1       1.00      1.00      1.00         2\n            perkara_perdata_gugatan_bantahan_14       1.00      1.00      1.00         2\n            perkara_perdata_gugatan_bantahan_15       1.00      1.00      1.00         2\n             perkara_perdata_gugatan_bantahan_2       1.00      1.00      1.00         2\n          perkara_perdata_keberatan_terhadap_11       1.00      1.00      1.00         2\n          perkara_perdata_permohonan_eksekusi_6       1.00      1.00      1.00         2\n            perkara_perdata_permohonan_kasasi_4       1.00      1.00      1.00         2\n        perkara_perdata_permohonan_konsignasi_5       1.00      1.00      1.00         2\n           perkara_perdata_permohonan_secara_13       1.00      1.00      1.00         2\npermintaan_permohonan_perpanjangan_penahanan_47       1.00      1.00      1.00         2\n   permohonan_izin_persetujuan_penggeledahan_43       1.00      1.00      1.00         2\n       permohonan_izin_persetujuan_penyitaan_41       1.00      1.00      1.00         2\n         permohonan_pembatalan_putusan_badan_22       1.00      1.00      1.00         2\n      permohonan_peninjauan_kembali_mahkamah_20       1.00      1.00      1.00         2\n             permohonan_salinan_putusan_yang_62       1.00      1.00      1.00         2\n               permohonan_upaya_hukum_banding_3       1.00      1.00      1.00         2\n              permohonan_upaya_hukum_banding_31       1.00      1.00      1.00         2\n               permohonan_upaya_hukum_kasasi_33       1.00      1.00      1.00         2\n        perpanjangan_penahanan_oleh_penuntut_37       1.00      1.00      1.00         2\n        perpanjangan_penahanan_oleh_penuntut_38       1.00      1.00      1.00         2\n        perpanjangan_penahanan_oleh_penyidik_39       1.00      1.00      1.00         2\n        perpanjangan_penahanan_oleh_penyidik_40       1.00      1.00      1.00         2\n                                 pidana_perdata       1.00      1.00      1.00         2\n                                         prodeo       1.00      1.00      1.00         2\n                                salinan_putusan       1.00      0.50      0.67         2\n                                 sidang_pertama       1.00      1.00      1.00         2\n                       surat_delegasi_keluar_27       1.00      1.00      1.00         2\n                        surat_delegasi_masuk_26       1.00      1.00      1.00         2\n         surat_keterangan_elektronik_melalui_59       1.00      1.00      1.00         2\n           surat_keterangan_tidak_tersangkut_56       1.00      1.00      1.00         2\n                                 surat_masuk_60       1.00      1.00      1.00         2\n              survey_kepuasan_masyarakat_dan_58       1.00      1.00      1.00         2\n                                 syarat_gugatan       1.00      1.00      1.00         2\n                                    talak_cerai       1.00      1.00      1.00         2\n                 upaya_hukum_banding_perkara_18       1.00      1.00      1.00         2\n                           upaya_hukum_grasi_36       1.00      1.00      1.00         2\n              upaya_hukum_keberatan_terhadap_23       1.00      1.00      1.00         2\n              upaya_hukum_peninjauan_kembali_35       1.00      1.00      1.00         2\n                                          waris       1.00      1.00      1.00         2\n\n                                       accuracy                           0.98       172\n                                      macro avg       0.98      0.98      0.98       172\n                                   weighted avg       0.98      0.98      0.98       172\n",
+  "vectorizer_params": {
+    "n_jobs": null,
+    "transformer_list": [
+      [
+        "kata",
+        "TfidfVectorizer(max_df=0.9, ngram_range=(1, 2), strip_accents='unicode',\n                sublinear_tf=True, token_pattern='(?u)\\\\b\\\\w+\\\\b')"
+      ],
+      [
+        "karakter",
+        "TfidfVectorizer(analyzer='char_wb', max_df=0.95, ngram_range=(2, 5),\n                sublinear_tf=True)"
+      ]
+    ],
+    "transformer_weights": null,
+    "verbose": false,
+    "verbose_feature_names_out": true,
+    "kata": "TfidfVectorizer(max_df=0.9, ngram_range=(1, 2), strip_accents='unicode',\n                sublinear_tf=True, token_pattern='(?u)\\\\b\\\\w+\\\\b')",
+    "karakter": "TfidfVectorizer(analyzer='char_wb', max_df=0.95, ngram_range=(2, 5),\n                sublinear_tf=True)",
+    "kata__analyzer": "word",
+    "kata__binary": false,
+    "kata__decode_error": "strict",
+    "kata__dtype": "<class 'numpy.float64'>",
+    "kata__encoding": "utf-8",
+    "kata__input": "content",
+    "kata__lowercase": true,
+    "kata__max_df": 0.9,
+    "kata__max_features": null,
+    "kata__min_df": 1,
+    "kata__ngram_range": [
+      1,
+      2
+    ],
+    "kata__norm": "l2",
+    "kata__preprocessor": null,
+    "kata__smooth_idf": true,
+    "kata__stop_words": null,
+    "kata__strip_accents": "unicode",
+    "kata__sublinear_tf": true,
+    "kata__token_pattern": "(?u)\\b\\w+\\b",
+    "kata__tokenizer": null,
+    "kata__use_idf": true,
+    "kata__vocabulary": null,
+    "karakter__analyzer": "char_wb",
+    "karakter__binary": false,
+    "karakter__decode_error": "strict",
+    "karakter__dtype": "<class 'numpy.float64'>",
+    "karakter__encoding": "utf-8",
+    "karakter__input": "content",
+    "karakter__lowercase": true,
+    "karakter__max_df": 0.95,
+    "karakter__max_features": null,
+    "karakter__min_df": 1,
+    "karakter__ngram_range": [
+      2,
+      5
+    ],
+    "karakter__norm": "l2",
+    "karakter__preprocessor": null,
+    "karakter__smooth_idf": true,
+    "karakter__stop_words": null,
+    "karakter__strip_accents": null,
+    "karakter__sublinear_tf": true,
+    "karakter__token_pattern": "(?u)\\b\\w\\w+\\b",
+    "karakter__tokenizer": null,
+    "karakter__use_idf": true,
+    "karakter__vocabulary": null
+  },
+  "classifier_params": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": "balanced",
+    "criterion": "gini",
+    "max_depth": null,
+    "max_features": "log2",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 500,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  }
+}

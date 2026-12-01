@@ -1,0 +1,60 @@
+{
+  "source": "data/faq_entries.json",
+  "output": "data/faq_synthetic.csv",
+  "rows_target": 120000,
+  "rows_actual": 119985,
+  "random_seed": 42,
+  "intents": 19,
+  "per_intent": {
+    "alur_pendaftaran": 6315,
+    "banding": 6315,
+    "bantuan_hukum": 6315,
+    "biaya_perkara": 6315,
+    "dokumen_persyaratan": 6315,
+    "ecourt": 6315,
+    "gugatan_sederhana": 6315,
+    "hak_asuh": 6315,
+    "kuasa_hukum": 6315,
+    "mediasi": 6315,
+    "nafkah": 6315,
+    "perceraian": 6315,
+    "pidana_perdata": 6315,
+    "prodeo": 6315,
+    "salinan_putusan": 6315,
+    "sidang_pertama": 6315,
+    "syarat_gugatan": 6315,
+    "talak_cerai": 6315,
+    "waris": 6315
+  },
+  "split_counts": {
+    "train": 100186,
+    "val": 8654,
+    "test": 11145
+  },
+  "group_counts": {
+    "unique_groups": 493,
+    "groups_per_split": {
+      "train": 411,
+      "val": 37,
+      "test": 45
+    }
+  },
+  "unique_seeds_used": 493,
+  "jumlah_seed": 495,
+  "top_techniques": {
+    "singkatan+typo": 9794,
+    "hapus_kata+singkatan+typo": 8062,
+    "typo+partikel": 7922,
+    "typo": 7352,
+    "singkatan+typo+partikel": 6784,
+    "hapus_kata+singkatan+typo+partikel": 4994,
+    "singkatan+typo+kapital_tanda_baca": 4583,
+    "sapaan+typo": 4444,
+    "typo+kapital_tanda_baca": 3947,
+    "singkatan+sapaan+typo": 3884,
+    "hapus_kata+singkatan+typo+kapital_tanda_baca": 3598,
+    "typo+partikel+kapital_tanda_baca": 3094
+  },
+  "cara_pembangkitan": "Augmentasi permukaan dari 495 kalimat kurasi manual. Tidak ada kalimat hukum baru yang dikarang: yang diubah hanya ejaan, singkatan, partikel, tanda baca, dan pembuangan kata sambung. Karena maksud kalimat tetap, label intent tetap sahih.",
+  "catatan_kebocoran": "Pemisahan latih/val/test memakai group_id (asal kalimat seed), bukan nomor baris. Semua variasi dari satu kalimat seed berada di split yang sama."
+}

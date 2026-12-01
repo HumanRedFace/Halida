@@ -1,0 +1,17 @@
+# Dependensi layanan FAQ — versi dikunci hasil `pip freeze` pada mesin
+# pengembangan, bukan perkiraan. Menjaga hasil pelatihan tetap dapat direproduksi.
+fastapi==0.165.0
+uvicorn[standard]==0.55.0
+pydantic==2.14.4
+pydantic-settings==2.16.3
+python-multipart==0.0.34
+scikit-learn==1.9.1
+pandas==3.1.1
+numpy==2.5.5
+joblib==1.6.0
+
+# --- pengembangan, pengujian, dan dokumentasi ---
+pytest==9.2.0
+httpx==0.29.0
+matplotlib==3.11.2
+python-docx==1.2.0

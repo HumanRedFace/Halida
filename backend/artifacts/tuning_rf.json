@@ -1,0 +1,15 @@
+{
+  "best_cv_macro_f1": 0.714920634920635,
+  "heldout_accuracy": 0.7222222222222222,
+  "heldout_macro_f1": 0.6999999999999998,
+  "best_params": {
+    "clf__class_weight": "None",
+    "clf__max_features": "sqrt",
+    "clf__n_estimators": "200",
+    "tfidf__min_df": "2",
+    "tfidf__ngram_range": "(1, 3)",
+    "tfidf__sublinear_tf": "False"
+  },
+  "grid_size": 216,
+  "candidates_evaluated": 216
+}

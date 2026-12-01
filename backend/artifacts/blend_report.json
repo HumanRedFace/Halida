@@ -1,0 +1,64 @@
+{
+  "acuan": {
+    "baris_sintetis": 0,
+    "maks_level": 0,
+    "total_latih": 315,
+    "validasi_akurasi": 0.8241,
+    "validasi_macro_f1": 0.6656,
+    "probe_wajar": 0.963,
+    "probe_keras": 0.8704,
+    "rata_probe": 0.9167
+  },
+  "semua": [
+    {
+      "baris_sintetis": 0,
+      "maks_level": 0,
+      "total_latih": 315,
+      "validasi_akurasi": 0.8241,
+      "validasi_macro_f1": 0.6656,
+      "probe_wajar": 0.963,
+      "probe_keras": 0.8704,
+      "rata_probe": 0.9167
+    },
+    {
+      "baris_sintetis": 10000,
+      "maks_level": 2,
+      "total_latih": 10315,
+      "validasi_akurasi": 0.7913,
+      "validasi_macro_f1": 0.6332,
+      "probe_wajar": 0.9444,
+      "probe_keras": 0.9444,
+      "rata_probe": 0.9444
+    },
+    {
+      "baris_sintetis": 30000,
+      "maks_level": 2,
+      "total_latih": 30315,
+      "validasi_akurasi": 0.7649,
+      "validasi_macro_f1": 0.6054,
+      "probe_wajar": 0.9444,
+      "probe_keras": 0.9444,
+      "rata_probe": 0.9444
+    },
+    {
+      "baris_sintetis": 60000,
+      "maks_level": 3,
+      "total_latih": 60315,
+      "validasi_akurasi": 0.7584,
+      "validasi_macro_f1": 0.5977,
+      "probe_wajar": 0.9444,
+      "probe_keras": 0.9444,
+      "rata_probe": 0.9444
+    }
+  ],
+  "terpilih": {
+    "baris_sintetis": 0,
+    "maks_level": 0,
+    "total_latih": 315,
+    "validasi_akurasi": 0.8241,
+    "validasi_macro_f1": 0.6656,
+    "probe_wajar": 0.963,
+    "probe_keras": 0.8704,
+    "rata_probe": 0.9167
+  }
+}

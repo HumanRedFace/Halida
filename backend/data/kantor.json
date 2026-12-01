@@ -1,0 +1,32 @@
+{
+  "_dokumentasi": {
+    "tujuan": "Identitas dan lokasi kantor yang dipakai saat asisten tidak dapat memetakan pertanyaan, serta untuk pertanyaan yang memang menanyakan alamat/jam layanan.",
+    "aturan_konten": "HANYA memuat data yang punya sumber. Kolom yang tidak diketahui dibiarkan null dan antarmuka menyembunyikannya — lebih baik tidak tampil daripada tampil salah. Jangan mengisi jam layanan, nomor telepon, atau nama pejabat tanpa sumber tertulis.",
+    "sumber": [
+      "OpenStreetMap way 841243359 — 'Pengadilan Negeri Klas 1A Balikpapan', diambil lewat Nominatim 2026-11-30. Menyebut Jalan Jenderal Sudirman, Damai Bahagia, Balikpapan Selatan, 76113.",
+      "EXIF GPS foto gambar/Gedung_Pengadilan_Balikpapan.jpg: 1°16'32.3\"S 116°51'55.31\"E, diambil 2022-04-27 09:22:33. Titik ini berada DI DALAM kotak batas gedung menurut OSM (lat -1.27598..-1.27558, lon 116.86519..116.86552), sehingga foto memang gedung yang dimaksud.",
+      "Situs resmi pn-balikpapan.go.id, blok 'Hubungi Kami' pada halaman Standar Pelayanan (diakses 2026-11-30): 'Jl. Jend. Sudirman No. 788 - Balikpapan - 76114', 'Telepon : (0542) 762767', 'Fax : (0542) 761661', 'Email : pn.balikpapan@yahoo.co.id, delegasi.pnbalikpapan@gmail.com'. Kode pos 76114 dan nomor gedung 788 diambil dari sini dan MENGALAHKAN kode pos 76113 dari OSM: kantor sendiri lebih berwenang atas alamatnya."
+    ],
+    "verifikasi_koordinat": "Titik rute memakai titik tengah gedung dari OSM (-1.2757793, 116.8653521), bukan titik kamera. Titik kamera bisa berada di halaman parkir atau di seberang jalan; titik bangunan lebih tepat sebagai tujuan navigasi.",
+    "catatan_konflik_kode_pos": "OSM (Nominatim) menyebut 76113; situs resmi menyebut 76114. Dipakai 76114 karena sumber resmi menang atas basis data pihak ketiga. Perbedaan ini dicatat, tidak disembunyikan.",
+    "jam_layanan_belum_ada_alasannya": "Situs resmi pn-balikpapan.go.id tidak memuat jam layanan pada halaman Standar Pelayanan, Gedung Kantor, maupun beranda (diperiksa 2026-11-30). Karena tidak ada sumber tertulis, kolom ini dibiarkan null dan antarmuka menyembunyikannya."
+  },
+  "kantor": {
+    "id": "pn-balikpapan",
+    "nama": "Pengadilan Negeri Klas 1A Balikpapan",
+    "jenis": "Pengadilan Negeri",
+    "alamat": "Jalan Jenderal Sudirman No. 788, Damai Bahagia, Balikpapan Selatan, Kota Balikpapan, Kalimantan Timur 76114",
+    "alamat_singkat": "Jl. Jenderal Sudirman No. 788, Balikpapan Selatan",
+    "kota": "Balikpapan",
+    "provinsi": "Kalimantan Timur",
+    "kode_pos": "76114",
+    "lintang": -1.2757793,
+    "bujur": 116.8653521,
+    "foto": "/gambar/gedung-pengadilan-balikpapan.jpg",
+    "foto_alt": "Gedung Pengadilan Negeri Klas 1A Balikpapan dilihat dari halaman depan",
+    "jam_layanan": null,
+    "telepon": "(0542) 762767",
+    "catatan_jam": "Jam layanan belum tercantum di situs resmi pengadilan, jadi sengaja tidak ditampilkan. Konfirmasi lewat telepon sebelum berangkat.",
+    "catatan_kunjungan": "Bawa dokumen asli dan fotokopi berkas perkara. Petugas kepaniteraan adalah tujuan pertama untuk pendaftaran, informasi biaya, dan salinan putusan."
+  }
+}

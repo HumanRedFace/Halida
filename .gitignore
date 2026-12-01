@@ -1,0 +1,30 @@
+# Berkas runtime & artefak besar — tidak perlu masuk repositori
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Runtime backend
+.backend.log
+.backend.pid
+.frontend.log
+.frontend.pid
+*.log
+
+# Antrean tinjauan: berisi pertanyaan warga (walau teks dimatikan secara
+# bawaan, sidik dan metadata topik tetap informasi operasional). Jangan
+# di-commit — ini data layanan, bukan kode.
+backend/artifacts/review_queue.jsonl
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+.turbo/
+
+# macOS
+.DS_Store

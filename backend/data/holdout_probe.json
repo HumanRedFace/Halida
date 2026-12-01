@@ -1,0 +1,116 @@
+{
+  "version": "1.1.0",
+  "description": "Set uji probe yang TIDAK dipakai untuk melatih model. Dua tingkat kesulitan: (a) 'probes' = kalimat baru yang wajar, (b) 'hard' = kalimat pendek, typo berat, tanpa konteks. Dipakai untuk mengukur generalisasi yang sebenarnya, bukan menghafal.",
+  "probes": [
+    {"intent": "syarat_gugatan", "texts": [
+      "apa persyaratan yang mesti dilengkapi sebelum mendaftarkan gugatan perdata",
+      "aku mau nuntut orang, berkas apa aja yg kudu disiapin",
+      "syarat ngajuin gugtan apa aj kak"
+    ]},
+    {"intent": "biaya_perkara", "texts": [
+      "seberapa besar panjar biaya yang perlu disetor saat mendaftar perkara",
+      "duit buat sidang kira2 brp ya",
+      "biaya perkaranya diitung darimana aja"
+    ]},
+    {"intent": "prodeo", "texts": [
+      "prosedur memperoleh pembebasan biaya bagi pihak yang tidak berkecukupan",
+      "sy org susah, bs ga sidang tanpa byr",
+      "cara minta bebas biaya perkara gmn ya"
+    ]},
+    {"intent": "alur_pendaftaran", "texts": [
+      "tahapan apa saja yang dilalui sejak gugatan didaftarkan hingga penjadwalan sidang",
+      "abis daftarin gugatan trs ngapain",
+      "alur ngurus perkara dari awal sampe dpt jadwal sidang"
+    ]},
+    {"intent": "mediasi", "texts": [
+      "apakah perdamaian di pengadilan merupakan tahap yang harus dilalui sebelum pemeriksaan pokok perkara",
+      "mediasi tuh wajib dilakuin ga sih sblm sidang",
+      "bisa ga kita nolak mediasi"
+    ]},
+    {"intent": "sidang_pertama", "texts": [
+      "apa agenda pemeriksaan pada persidangan yang pertama",
+      "pas sidang perdana aku harus ngapain aja",
+      "sidang pertama wajib dtg sendiri ga"
+    ]},
+    {"intent": "kuasa_hukum", "texts": [
+      "apakah berperkara dapat dikuasakan kepada pihak lain selain advokat",
+      "aku ga bs dateng, bs wakilin org lain ga",
+      "bikin surat kuasa buat sidang gmn caranya"
+    ]},
+    {"intent": "perceraian", "texts": [
+      "pengadilan mana yang berwenang memeriksa permohonan perceraian",
+      "aku mau pisah, langkah pertamanya apa",
+      "proses crri di pengadilan gmn"
+    ]},
+    {"intent": "talak_cerai", "texts": [
+      "jelaskan perbedaan antara cerai talak dan cerai gugat",
+      "talak sm gugat beda nya apa kak",
+      "klo suami yg ngajuin namanya apa"
+    ]},
+    {"intent": "waris", "texts": [
+      "bagaimana penyelesaian sengketa pembagian harta peninggalan",
+      "warisan keluarganya ribut, minta tolong pengadilan gmn",
+      "bagi harta waris caranya gmn ya"
+    ]},
+    {"intent": "hak_asuh", "texts": [
+      "pertimbangan apa yang dipakai hakim menetapkan pemegang hak pemeliharaan anak",
+      "stlh crri anak ikut siapa",
+      "rebutan ank stlh pisah gmn"
+    ]},
+    {"intent": "nafkah", "texts": [
+      "kewajiban nafkah terhadap anak setelah putusan perceraian berkekuatan hukum tetap",
+      "mantan suami msh wajib kasih nafkah ga",
+      "nafkah iddah tuh apa y"
+    ]},
+    {"intent": "salinan_putusan", "texts": [
+      "bagaimana prosedur memperoleh salinan putusan yang telah berkekuatan hukum tetap",
+      "minta salinan putusan ke bagian apa",
+      "akta crri ku hilang, minta lagi dmn"
+    ]},
+    {"intent": "banding", "texts": [
+      "berapa tenggang waktu pengajuan upaya hukum banding",
+      "klo ga puas sm putusan bs banding ga",
+      "banding diajuin ke pengadilan mana ya"
+    ]},
+    {"intent": "gugatan_sederhana", "texts": [
+      "kriteria perkara yang dapat diperiksa melalui prosedur gugatan sederhana",
+      "perkaraku nilainya kecil, bs lewat jalur sederhana ga",
+      "gugatan sederhana itu apa ya kak"
+    ]},
+    {"intent": "bantuan_hukum", "texts": [
+      "layanan konsultasi dan pendampingan hukum cuma-cuma yang tersedia di pengadilan",
+      "ada bantuan hukum gratisan ga di pengadilan",
+      "posbakum itu apa y"
+    ]},
+    {"intent": "ecourt", "texts": [
+      "dapatkah pendaftaran perkara dilakukan secara daring melalui sistem elektronik",
+      "daftar perkara online bisa ga ya",
+      "ecourt tuh gmna caranya"
+    ]},
+    {"intent": "pidana_perdata", "texts": [
+      "uraikan perbedaan lingkup perkara pidana dengan perkara perdata",
+      "klo pidana sm perdata beda nya dmn",
+      "kasus pidana apa bisa lewat pengadilan perdata"
+    ]}
+  ],
+  "hard": [
+    {"intent": "syarat_gugatan", "texts": ["syarat gugat", "berkas gugatan apa aja", "nggugat prosedur"]},
+    {"intent": "biaya_perkara", "texts": ["panjar brp", "biaya sidang", "bayar perkara brp"]},
+    {"intent": "prodeo", "texts": ["gratis biaya", "ga mampu bayar", "prodeo syarat"]},
+    {"intent": "alur_pendaftaran", "texts": ["alur daftar", "prosedur perkara", "langkah daftar sidang"]},
+    {"intent": "mediasi", "texts": ["mediasi wajib", "damai dulu ga", "mediasi sblm sidang"]},
+    {"intent": "sidang_pertama", "texts": ["sidang perdana", "sidang awal ngapain", "dateng sidang pertama"]},
+    {"intent": "kuasa_hukum", "texts": ["surat kuasa", "wakilin perkara", "pake advokat wajib"]},
+    {"intent": "perceraian", "texts": ["mau crri", "proses pisah", "ngajuin perceraian"]},
+    {"intent": "talak_cerai", "texts": ["talak vs gugat", "bedanya talak gugat", "cerai talak apa"]},
+    {"intent": "waris", "texts": ["bagi waris", "harta warisan", "sengketa waris"]},
+    {"intent": "hak_asuh", "texts": ["rebutan anak", "hak asuh ank", "anak ikut siapa"]},
+    {"intent": "nafkah", "texts": ["nafkah ank", "nafkah mantan", "iddah nafkah"]},
+    {"intent": "salinan_putusan", "texts": ["salinan putusan", "minta putusan", "akta crri"]},
+    {"intent": "banding", "texts": ["cara banding", "tenggat banding", "banding brp hari"]},
+    {"intent": "gugatan_sederhana", "texts": ["gugatan sederhana", "jalur sederhana", "nilai kecil gugatan"]},
+    {"intent": "bantuan_hukum", "texts": ["posbakum", "bantuan hukum gratisan", "konsultasi gratis"]},
+    {"intent": "ecourt", "texts": ["daftar online", "ecourt", "daftar pake hp"]},
+    {"intent": "pidana_perdata", "texts": ["pidana vs perdata", "beda pidana perdata", "pidana perdata apa"]}
+  ]
+}

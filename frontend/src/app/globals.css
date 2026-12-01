@@ -1,0 +1,748 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   VARIAN TEMA
+   Tema disimpan sebagai atribut `data-theme` pada <html>, bukan kelas, agar
+   tema awal dapat ditulis ke HTML sebelum React sempat berjalan (tidak ada
+   kedipan tema salah saat muat pertama). Konsekuensinya Tailwind tidak punya
+   varian `light:`/`dark:` bawaan untuknya, jadi keduanya didaftarkan di sini.
+
+   Dipakai hanya untuk hal yang TIDAK bisa diselesaikan lewat token warna:
+   misalnya scrim di atas foto, yang perlu ketebalan berbeda per tema meski
+   warnanya sama-sama diturunkan dari `--color-surface-base`.
+   ========================================================================== */
+
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ============================================================================
+   DESIGN TOKENS
+   Satu sumber kebenaran untuk warna, radius, bayangan, dan durasi animasi.
+   Komponen tidak boleh menulis nilai heksadesimal langsung.
+
+   TEMA
+   Dua tema didefinisikan dengan set token yang sama panjang, sehingga sebuah
+   komponen ditulis sekali dan tetap benar di kedua tema. Nama token menyatakan
+   PERAN (surface, line, on-accent), bukan warna:
+     surface-*    latar berlapis, dari paling dalam ke paling menonjol
+     line-*       garis pemisah
+     text-*       tiga tingkat keterbacaan teks
+     brand/gold/mint  aksen; versi -ink dipakai saat aksen menjadi LATAR
+                      (teks putih di atas aksen terang tidak terbaca)
+   Tema terang bukan pembalikan otomatis tema gelap: aksennya digelapkan agar
+   rasio kontrasnya tetap memenuhi ambang keterbacaan.
+   ========================================================================== */
+
+@theme {
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-serif: "Lora", "Georgia", serif;
+
+  --radius-card: 1.35rem;
+  --radius-pill: 999px;
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --color-surface-base: var(--theme-surface-base);
+  --color-surface-1: var(--theme-surface-1);
+  --color-surface-2: var(--theme-surface-2);
+  --color-surface-3: var(--theme-surface-3);
+
+  --color-line-subtle: var(--theme-line-subtle);
+  --color-line-strong: var(--theme-line-strong);
+
+  --color-text-primary: var(--theme-text-primary);
+  --color-text-secondary: var(--theme-text-secondary);
+  --color-text-tertiary: var(--theme-text-tertiary);
+
+  --color-brand-300: var(--theme-brand-300);
+  --color-brand-400: var(--theme-brand-400);
+  --color-brand-500: var(--theme-brand-500);
+  --color-brand-600: var(--theme-brand-600);
+  --color-brand-ink: var(--theme-brand-ink);
+  /* Aksen penuh untuk garis fokus: harus opak, bukan rgba, agar cincin fokus
+     tetap terlihat di atas permukaan apa pun. */
+  --color-brand-accent: var(--theme-brand-400);
+
+  --color-gold-300: var(--theme-gold-300);
+  --color-gold-400: var(--theme-gold-400);
+  --color-gold-500: var(--theme-gold-500);
+  --color-gold-ink: var(--theme-gold-ink);
+
+  --color-mint-400: var(--theme-mint-400);
+  --color-mint-ink: var(--theme-mint-ink);
+  --color-amber-400: var(--theme-amber-400);
+
+  --color-scrim: var(--theme-scrim);
+  --shadow-glow: var(--theme-shadow-glow);
+  --shadow-panel: var(--theme-shadow-panel);
+}
+
+/* ------------------------------------------------------------------ gelap */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --theme-surface-base: #070b18;
+  --theme-surface-1: #0b1024;
+  --theme-surface-2: #111834;
+  --theme-surface-3: #1a2246;
+
+  /* Sorotan tepi atas kartu aktif pada tema gelap — di sinilah "bercahaya"
+     terbaca sebagai sesuatu yang disengaja, bukan sebagai belang. */
+  --theme-raised-glow: 13%;
+  /* Warna puncak gradasi kartu (dihitung: L +0,08 di oklab, chroma & hue
+     surface-2 gelap dipertahankan — R−B tetap −39, jadi rona tidak bergeser). */
+  --theme-raised-top: #232c4a;
+
+  --theme-line-subtle: rgba(124, 157, 251, 0.16);
+  --theme-line-strong: rgba(124, 157, 251, 0.34);
+
+  --theme-text-primary: #fbf7ef;
+  --theme-text-secondary: #c8cddc;
+  --theme-text-tertiary: #9aa3bb;
+
+  --theme-brand-300: #7c9dfb;
+  --theme-brand-400: #5b7cf5;
+  --theme-brand-500: #3f5eeb;
+  --theme-brand-600: #2f49c9;
+  --theme-brand-ink: #ffffff;
+
+  --theme-gold-300: #f2d18b;
+  --theme-gold-400: #e3b558;
+  --theme-gold-500: #c9963a;
+  --theme-gold-ink: #1b1200;
+
+  --theme-mint-400: #4fd6a8;
+  --theme-mint-ink: #06251b;
+  --theme-amber-400: #f3b544;
+
+  --theme-scrim: rgba(7, 11, 24, 0.62);
+  --theme-shadow-glow: 0 32px 90px -50px rgba(63, 94, 235, 0.85);
+  --theme-shadow-panel: 0 24px 60px -34px rgba(7, 11, 24, 0.8);
+}
+
+/* ----------------------------------------------------------------- terang */
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Latar memutih ke arah atas, bukan sekadar putih rata: panel di atasnya
+     perlu tetap terbedakan tanpa mengandalkan bayangan tebal. */
+  --theme-surface-base: #f7f4ec;
+  --theme-surface-1: #ffffff;
+  --theme-surface-2: #f1ede2;
+  --theme-surface-3: #e6e0d1;
+
+  --theme-line-subtle: rgba(26, 34, 70, 0.14);
+  --theme-line-strong: rgba(26, 34, 70, 0.3);
+
+  /* Opasitas sorotan tepi atas kartu. Pada tema terang, satu-satunya perbedaan
+     yang tersisa di dalam bingkai kartu adalah pita ini — terukur (227,225,220)
+     di tepi atas berbanding (241,237,226) di badan kartu, selisih 14 satuan.
+     Badan kartu sendiri sudah rata sempurna. Sorotan tepi memang disengaja
+     pada tema gelap (efek bercahaya), tetapi pada tema terang ia terbaca
+     sebagai warna yang belum rata, jadi di sini ia dimatikan. */
+  --theme-raised-glow: 0%;
+  /* Puncak gradasi kartu: surface-2 dengan L dinaikkan 0,04 di oklab, chroma
+     dan hue dipertahankan. R−B tetap 15 — sama dengan surface-2, jadi rona
+     tidak bergeser. Jangan diganti warna "yang kelihatan lebih terang": tebakan
+     manual seperti #fbf9f3 menggeser rona 7 satuan dan langsung terbaca belang. */
+  --theme-raised-top: #fefaef;
+
+  --theme-text-primary: #0c1226;
+  --theme-text-secondary: #414a63;
+  /* #66708b hanya mencapai 4,22:1 pada kartu krem — di bawah ambang 4,5.
+     Nilai di bawah ini dihitung agar lolos pada ketiga latar terang. */
+  --theme-text-tertiary: #5a637d;
+
+  /* Aksen digelapkan: brand-300 pada latar terang gagal ambang kontras. */
+  --theme-brand-300: #2b47bb;
+  --theme-brand-400: #2540a8;
+  --theme-brand-500: #1f3589;
+  --theme-brand-600: #172a6d;
+  --theme-brand-ink: #ffffff;
+
+  /* Emas versi terang: #8a6414 hanya 4,59:1 pada kartu krem-2; #72520f aman
+     di ketiga latar sekaligus tetap terbaca sebagai emas tua, bukan cokelat. */
+  --theme-gold-300: #72520f;
+  --theme-gold-400: #5c410b;
+  --theme-gold-500: #472f07;
+  --theme-gold-ink: #ffffff;
+
+  --theme-mint-400: #0d6f53;
+  --theme-mint-ink: #ffffff;
+  --theme-amber-400: #8a5607;
+
+  --theme-scrim: rgba(12, 18, 38, 0.38);
+  --theme-shadow-glow: 0 30px 80px -54px rgba(31, 53, 137, 0.55);
+  --theme-shadow-panel: 0 20px 50px -36px rgba(12, 18, 38, 0.42);
+}
+
+/* ============================================================================
+   BASE
+   ========================================================================== */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-surface-base);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    /* Peralihan warna antar tema: cukup pada properti warna agar tidak
+       memicu tata letak ulang. */
+    transition:
+      background-color 420ms var(--ease-out-quint),
+      color 420ms var(--ease-out-quint);
+  }
+
+  ::selection {
+    background-color: var(--color-brand-500);
+    color: var(--color-brand-ink);
+  }
+
+  /* Judul tidak boleh menjadi penyebab halaman dapat digeser menyamping. */
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: break-word;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-400);
+    outline-offset: 3px;
+    border-radius: 0.4rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ============================================================================
+   UTILITAS VISUAL
+   ========================================================================== */
+
+@utility surface-panel {
+  /* color-mix dipakai agar nilai rgba tidak perlu ditulis dua kali (satu per
+     tema): token tema menyimpan warna, transparansinya diatur di sini. */
+  background: linear-gradient(
+    160deg,
+    color-mix(in oklab, var(--color-surface-3) 82%, transparent) 0%,
+    color-mix(in oklab, var(--color-surface-1) 92%, transparent) 100%
+  );
+  border: 1px solid var(--color-line-subtle);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-panel);
+  backdrop-filter: blur(18px);
+}
+
+@utility surface-raised {
+  /* Dua aturan yang menentukan bentuk gradasi ini — jangan diubah tanpa
+     mengukur ulang (lihat docs/audit_kerataan_warna.py):
+
+     1. RONA TETAP. Gradasi lama `150deg` menggeser hue dari biru ke krem
+        (kiri-atas 203,206,221 vs kanan-bawah 241,238,228 — 38 satuan kanal
+        merah). Di kartu setinggi ~760 px rentang itu terbaca sebagai BELANG,
+        bukan pencahayaan. Yang boleh bergerak hanya terang-gelap pada satu
+        rona, jadi `--theme-raised-top` diturunkan dari surface-2 dengan L
+        dinaikkan di oklab sementara chroma & hue dipertahankan (R−B identik).
+
+     2. TIDAK PERNAH LEBIH GELAP DARI DASAR. Ujung bawah gradasi berhenti tepat
+        di surface-2, tanpa campuran hitam. Versi yang mencampur hitam 10%
+        turun ke luminans 208 dari dasar 236 — mata membacanya sebagai kartu
+        kotor di bagian bawah, bukan sebagai bayangan. */
+  background:
+    /* sapuan cahaya tepi atas; hanya aktif di tema gelap (--theme-raised-glow) */
+    radial-gradient(
+      120% 180px at 50% 0%,
+      color-mix(in oklab, var(--color-brand-500) var(--theme-raised-glow), transparent) 0%,
+      transparent 100%
+    ),
+    /* gradasi terang menurun, berhenti di warna dasar kartu */
+    linear-gradient(
+      180deg,
+      var(--theme-raised-top) 0%,
+      var(--color-surface-2) 100%
+    ),
+    var(--color-surface-2);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-glow);
+}
+
+@utility text-gradient-gold {
+  background: linear-gradient(
+    104deg,
+    var(--color-text-primary) 8%,
+    var(--color-gold-300) 52%,
+    var(--color-gold-400) 92%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* ============================================================================
+   ANIMASI MASUK — aman untuk koneksi lambat
+   Elemen TIDAK PERNAH dikirim dengan opacity:0. Animasi hanya menyala setelah
+   <html> mendapat kelas `js-hidup`, yang dipasang React ketika hidrasi selesai.
+   Akibatnya: tanpa JavaScript, atau selama bundel masih diunduh, seluruh konten
+   tetap terbaca. Ini juga membuat animasi tidak pernah menutupi konten.
+   ========================================================================== */
+
+.js-hidup .masuk {
+  animation: masuk-naik 620ms var(--ease-out-quint) both;
+  animation-delay: var(--masuk-delay, 0s);
+}
+
+.js-hidup .masuk-anak > .masuk {
+  animation-delay: calc(var(--masuk-jeda, 90ms) * var(--anak-ke, 0));
+}
+
+@keyframes masuk-naik {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Pengguna yang meminta gerak dikurangi tidak mendapat animasi sama sekali. */
+@media (prefers-reduced-motion: reduce) {
+  .js-hidup .masuk,
+  .js-hidup .masuk-anak > .masuk {
+    animation: none;
+  }
+}
+
+/**
+ * Pemutus kata untuk judul.
+ *
+ * Bahasa Indonesia memakai kata turunan yang panjang — "dipertanggungjawabkan"
+ * selebar 317px pada 30px. Pada layar 320px kata itu MELUAP 17px dan membuat
+ * seluruh halaman dapat digeser menyamping. `overflow-wrap: anywhere` memaksa
+ * kata dipatahkan bila memang tidak muat; `hyphens` memberi pemenggalan yang
+ * wajar lebih dulu pada peramban yang mendukung kamus bahasa Indonesia.
+ * `text-wrap: balance` menjaga judul tetap berimbang saat ruangnya cukup.
+ */
+@utility judul-patah {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  hyphens: auto;
+  text-wrap: balance;
+}
+
+@utility hairline {
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-line-strong),
+    transparent
+  );
+  height: 1px;
+}
+
+/* ============================================================================
+   LATAR DEKORATIF (murni CSS, tanpa gambar berat)
+   ========================================================================== */
+
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.aurora__blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  /* Opasitas diturunkan di tema terang lewat variabel: cahaya berwarna pada
+     latar krem cepat terlihat seperti lumutan, bukan seperti pendaran. */
+  opacity: var(--aurora-opacity, 0.5);
+  will-change: transform;
+  transition: opacity 420ms var(--ease-out-quint);
+}
+
+[data-theme="light"] .aurora__blob {
+  --aurora-opacity: 0.22;
+  filter: blur(110px);
+}
+
+.aurora__blob--one {
+  width: 46vw;
+  height: 46vw;
+  left: -12vw;
+  top: -14vw;
+  background: radial-gradient(circle at 30% 30%, rgba(63, 94, 235, 0.7), transparent 68%);
+  animation: drift-a 26s var(--ease-out-quint) infinite alternate;
+}
+
+.aurora__blob--two {
+  width: 38vw;
+  height: 38vw;
+  right: -10vw;
+  top: 8vh;
+  background: radial-gradient(circle at 60% 40%, rgba(227, 181, 88, 0.42), transparent 70%);
+  animation: drift-b 31s var(--ease-out-quint) infinite alternate;
+}
+
+.aurora__blob--three {
+  width: 34vw;
+  height: 34vw;
+  left: 26vw;
+  bottom: -18vw;
+  background: radial-gradient(circle at 50% 50%, rgba(79, 214, 168, 0.32), transparent 72%);
+  animation: drift-c 37s var(--ease-out-quint) infinite alternate;
+}
+
+.grid-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 68px 68px;
+  mask-image: radial-gradient(ellipse 78% 58% at 50% 0%, black 22%, transparent 78%);
+  transition: background-image 420ms var(--ease-out-quint);
+}
+
+:root,
+[data-theme="dark"] {
+  --grid-line: rgba(124, 157, 251, 0.055);
+}
+
+[data-theme="light"] {
+  /* Garis lebih gelap, bukan lebih terang: pada latar krem, garis terang
+     tidak terlihat sama sekali. */
+  --grid-line: rgba(26, 34, 70, 0.07);
+}
+
+.noise-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  transition: opacity 420ms var(--ease-out-quint);
+}
+
+[data-theme="light"] .noise-veil {
+  opacity: 0.018;
+}
+
+@keyframes drift-a {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(8vw, 6vh, 0) scale(1.14);
+  }
+}
+
+@keyframes drift-b {
+  from {
+    transform: translate3d(0, 0, 0) scale(1.06);
+  }
+  to {
+    transform: translate3d(-7vw, 9vh, 0) scale(0.92);
+  }
+}
+
+@keyframes drift-c {
+  from {
+    transform: translate3d(0, 0, 0) scale(0.95);
+  }
+  to {
+    transform: translate3d(6vw, -7vh, 0) scale(1.12);
+  }
+}
+
+/* ============================================================================
+   ANIMASI KOMPONEN
+   ========================================================================== */
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(79, 214, 168, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 9px rgba(79, 214, 168, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(79, 214, 168, 0);
+  }
+}
+
+@keyframes shimmer-sweep {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(210%);
+  }
+}
+
+@keyframes typing-bounce {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+@keyframes meter-fill {
+  from {
+    width: 0%;
+  }
+}
+
+.status-dot {
+  animation: pulse-ring 2.4s ease-out infinite;
+}
+
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 18%,
+    rgba(251, 247, 239, 0.16) 46%,
+    transparent 74%
+  );
+  animation: shimmer-sweep 2.6s ease-in-out infinite;
+}
+
+.typing-dot {
+  animation: typing-bounce 1.15s ease-in-out infinite;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: 0.14s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0.28s;
+}
+
+.confidence-meter__fill {
+  animation: meter-fill 900ms var(--ease-out-quint) both;
+  transition: width 600ms var(--ease-out-quint);
+}
+
+.chat-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-strong) transparent;
+}
+
+/* Daftar topik ringkas di sisi panel Konsultasi: 19 baris tidak muat pada layar
+   1366x768 (butuh 698 px, tersedia 523 px), jadi ia digulir di dalam panel.
+   Scrollbar tipis 6 px dipakai sebagai indikator gulir yang jujur — ia hanya
+   tampak saat isinya benar-benar meluap. */
+.topic-rail-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-strong) transparent;
+  overscroll-behavior: contain;
+}
+
+.topic-rail-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.topic-rail-scroll::-webkit-scrollbar-thumb {
+  background: var(--color-line-strong);
+  border-radius: var(--radius-pill);
+}
+
+/* Daftar topik digulir di dalam panel, bukan memanjangkan halaman.
+   Tanpa ini 18 kartu akan mendorong tinggi halaman melewati satu layar. */
+.topic-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-strong) transparent;
+  overscroll-behavior: contain;
+}
+
+.topic-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.topic-scroll::-webkit-scrollbar-thumb {
+  background: var(--color-line-strong);
+  border-radius: var(--radius-pill);
+}
+
+/* Strip menu di layar kecil: dapat digeser menyamping tanpa memunculkan
+   scrollbar yang mengganggu. */
+.nav-strip {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.nav-strip::-webkit-scrollbar {
+  display: none;
+}
+
+/* Panel masuk: perpindahan terasa disengaja, bukan halaman yang berkedip.
+ *
+ * KENAPA TIDAK ADA OPASITAS DI SINI
+ *   Versi sebelumnya memakai `animation: panel-muncul 420ms ... both` dengan
+ *   keyframes `from { opacity: 0 }`. Dengan `fill-mode: both`, nilai `from`
+ *   langsung diterapkan SEBELUM animasi berjalan — jadi selama ±420 ms panel
+ *   pertama benar-benar transparan dan layar tampak kosong. Itu persis keluhan
+ *   yang hendak dicegah ("kalau koneksi jelek, halamannya kosong"), dan lebih
+ *   terasa lagi di perangkat lambat yang butuh waktu memulai animasi.
+ *
+ *   Gerakan vertikal sudah cukup membuat perpindahan terasa disengaja, tanpa
+ *   pernah menyembunyikan isi. Keterbacaan lebih penting daripada efek fade.
+ *   Kalau suatu saat fade dibutuhkan, gunakan opacity awal 1 dan turunkan
+ *   hanya lewat transisi, jangan pernah mulai dari 0.
+ */
+.panel-masuk {
+  animation: panel-muncul 420ms var(--ease-out-quint) both;
+}
+
+@keyframes panel-muncul {
+  from {
+    transform: translateY(10px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel-masuk {
+    animation: none;
+  }
+}
+
+.chat-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-scroll::-webkit-scrollbar-thumb {
+  background: var(--color-line-strong);
+  border-radius: var(--radius-pill);
+}
+
+.card-hover {
+  transition:
+    transform 420ms var(--ease-out-quint),
+    border-color 420ms var(--ease-out-quint),
+    box-shadow 420ms var(--ease-out-quint);
+}
+
+.card-hover:hover {
+  transform: translateY(-5px);
+  border-color: color-mix(in oklab, var(--color-gold-400) 42%, transparent);
+  box-shadow: 0 34px 70px -40px color-mix(in oklab, var(--color-gold-400) 55%, transparent);
+}
+
+.marquee-track {
+  animation: marquee-slide 34s linear infinite;
+}
+
+@keyframes marquee-slide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ============================================================================
+   DASHBOARD — petunjuk gulir
+   Satu panah turun yang bergerak pelan, berhenti sendiri bila pengguna meminta
+   gerak dikurangi. Tujuannya memberi tahu bahwa hero BUKAN seluruh isi panel:
+   tanpa isyarat ini, pengunjung ponsel mengira halaman hanya berisi foto.
+   ========================================================================== */
+
+.gulir-petunjuk {
+  animation: gulir-turun 2.2s var(--ease-out-quint) infinite;
+}
+
+@keyframes gulir-turun {
+  0%,
+  100% {
+    transform: translateY(-1.5px);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(2.5px);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gulir-petunjuk {
+    animation: none;
+  }
+}
+
+/* ============================================================================
+   PEMBUKA SWARM
+
+   Lapisan tirai + kursor yang menyapu halaman sekali saat dibuka. Kanvas
+   menggambar tirai penuh lalu menghapusnya di sepanjang jalur kursor, sehingga
+   halaman seolah dibangun kembali dari kosong.
+
+   `z-index: 90` menempatkannya di atas header (40) tetapi di bawah dialog
+   sertifikat (100) — pembuka tidak boleh menutupi dialog yang sedang dibuka,
+   meski kasus itu hanya terjadi bila pengunjung membuka dialog dalam 4 detik
+   pertama.
+   ========================================================================== */
+
+.pembuka-swarm {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  /* Tidak ada transisi opasitas di sini: lapisan dilepas langsung dari DOM
+     setelah selesai. Fade-out tambahan hanya memperpanjang waktu tunggu. */
+}
+
+.pembuka-swarm canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Animasi pembuka dimatikan saat dicetak. */
+@media print {
+  .pembuka-swarm {
+    display: none;
+  }
+}

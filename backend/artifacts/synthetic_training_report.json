@@ -1,0 +1,33 @@
+{
+  "dataset_baris": 99884,
+  "validasi_baris": 9069,
+  "probe_baris": 108,
+  "kelas": 18,
+  "kelas_terkecil": 4805,
+  "kelas_terbesar": 6666,
+  "baseline": {
+    "latih_baris": 378,
+    "validasi_akurasi": 0.9710001102657404,
+    "probe_akurasi": 0.9166666666666666,
+    "waktu_latih_detik": 0.4
+  },
+  "sintetis": {
+    "latih_baris": 99884,
+    "validasi_akurasi": 0.7618260006615944,
+    "validasi_macro_f1": 0.5968048220641434,
+    "probe_akurasi": 0.9444444444444444,
+    "probe_macro_f1": 0.943175343175343,
+    "waktu_latih_detik": 132.1
+  },
+  "per_tingkat_kesulitan": {
+    "probes": {
+      "baseline": 0.9629629629629629,
+      "sintetis": 0.9444444444444444
+    },
+    "hard": {
+      "baseline": 0.8703703703703703,
+      "sintetis": 0.9444444444444444
+    }
+  },
+  "selisih_probe": 0.02777777777777779
+}
